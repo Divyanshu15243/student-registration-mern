@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const multer = require('multer');
 const path = require('path');
+require('dotenv').config();
 
 const app = express();
 
@@ -11,7 +12,7 @@ app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 
 // MongoDB connection
-mongoose.connect('mongodb+srv://divyanshupatel15243:letsdoit@students.k56g5ja.mongodb.net/studentdb?retryWrites=true&w=majority');
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/studentdb');
 
 // Student Schema
 const studentSchema = new mongoose.Schema({
